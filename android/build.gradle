@@ -6,6 +6,15 @@ buildscript {
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
         kotlinVersion = "2.1.20"
+            // MANUAL CHANGES STARTS
+
+        // REACT NATIVE GOOGLE CAST ICONS MANUAL 
+
+        castFrameworkVersion = "22.1.0" // <-- Cast SDK version
+
+
+
+        // MANUAL CHANGES ENDS
     }
     repositories {
         google()

@@ -1,0 +1,155 @@
+{
+  "assetDetailScreen": {
+    "director": "Ohjaaja",
+    "starring": "Pääosissa",
+    "trailer": "Traileri",
+    "watch": "Katso"
+  },
+  "languageScreen": {
+    "changeLanguage": "Vaihda kieltä",
+    "title": "Kieli"
+  },
+  "login": {
+    "enterPassword": "Syötä salasana",
+    "enterUsername": "Syötä käyttäjätunnus",
+    "login": "Kirjaudu sisään",
+    "faq": "UKK",
+    "invalidCredentails": "Käyttäjätunnus tai salasana on virheellinen.",
+    "password": "Salasana",
+    "username": "Käyttäjätunnus",
+    "welcomeMessage": "Tervetuloa palveluun {{organizationName}}",
+    "register": "Rekisteröidy",
+    "info": "Info"
+  },
+  "loginScreen": {
+    "enterEmail": "Syötä sähköpostiosoite",
+    "enterMoreCharacter": "Syötä vähintään 6 merkkiä",
+    "enterPassword": "Syötä salasana",
+    "enterValidEmail": "Syötä kelvollinen sähköpostiosoite",
+    "requiredField": "Tämä kenttä on pakollinen",
+    "newUser": "Uusi käyttäjä?"
+  },
+
+  "signupScreen": {
+    "userCreated": "Käyttäjä luotu onnistuneesti"
+  },
+
+  "signup": {
+    "createAccount": "Luo tili",
+    "firstName": "Etunimi",
+    "enterFirstName": "Syötä etunimi",
+    "lastName": "Sukunimi",
+    "enterLastName": "Syötä sukunimi",
+    "email": "Sähköposti",
+    "confirmPassword": "Vahvista salasana",
+    "enterConfirmPassword": "Syötä salasana uudelleen",
+    "requiredField": "Tämä kenttä on pakollinen",
+    "passwordMismatch": "Salasanat eivät täsmää",
+    "iAccept": "Hyväksyn käyttöehdot",
+    "mustAcceptTerms": "Sinun täytyy hyväksyä käyttöehdot",
+    "alreadyHaveAccount": "Onko sinulla jo tili?"
+  },
+  "navigation": {
+    "home": "Etusivu",
+    "settings": "Asetukset",
+    "clubs": "Seurat",
+    "info": "Info"
+  },
+  "settingsScreen": {
+    "contactus": "Ota yhteyttä",
+    "content": "Sisältö",
+    "faq": "UKK",
+    "help": "Apua",
+    "preferences": "Asetukset",
+    "signout": "Kirjaudu ulos",
+    "subtitle": "Tervetuloa profiilisivullesi",
+    "termsAndCondition": "Käyttöehdot",
+    "title": "Asetukset",
+    "support": "Tuki",
+    "deleteAccount": "Poista tili"
+  },
+  "shared": {
+    "goBack": "Palaa takaisin",
+    "play": "Toista",
+    "viewAll": "Näytä kaikki",
+    "videoNotPlayable": "Videota ei voi toistaa",
+    "cancel": "Peruuta",
+    "back": "Takaisin",
+    "clickHere": "Klikkaa tästä",
+    "needHelp": "Tarvitsetko apua?",
+    "playbackErrorTitle": "Lähetys ei ole tällä hetkellä käynnissä.",
+    "playbackErrorMessage": "Yritä tarkistaa suoratoisto/video uudelleen muutaman minuutin kuluttua.",
+    "confirm": "Vahvista"
+  },
+  "onboardingScreen": {
+    "getStarted": "Aloita",
+    "screen1": {
+      "text": "Suomalaisen salibandyn koti",
+      "subtitle": "Katso otteluita, joita et löydä mistään muualta – livenä tai tallenteina."
+    },
+    "screen2": {
+      "text": "Juniorit, paikallissarjat ja maajoukkueet",
+      "subtitle": "Salibandya kaikilla tasoilla – löydät varmasti suosikkisi."
+    },
+    "screen3": {
+      "text": "Katso ja tue omaa seuraasi",
+      "subtitle": "Maksulliset lähetykset tukevat seuraasi suoraan. Jokainen katselukerta merkitsee!"
+    }
+  },
+  "eventScreen": {
+    "upcomingEvent": {
+      "days": "Päivää",
+      "seconds": "Sekuntia",
+      "minutes": "Minuuttia",
+      "hours": "Tuntia"
+    }
+  },
+  "events": {
+    "live": "Live",
+    "upcoming": "Tulevat ottelut",
+    "past": "Pelatut ottelut",
+    "noGameAvailable": "Ei saatavilla olevia otteluita"
+  },
+  "event": {
+    "playVideo": "Toista video",
+    "noAccess": "Sinulla ei ole pääsyä tähän otteluun.",
+    "noLocationAccess": "Tätä ottelua ei voi katsoa nykyisestä sijainnistasi.",
+    "buyTicket": "Osta lippu",
+    "noRecording": "Tästä ottelusta ei ole tallennetta.",
+    "watchMatch": "Katso ottelu",
+    "watchLiveMatch": "Katso live-ottelu",
+    "liveStreamAvailable": "Suora lähetys saatavilla",
+    "duration": "Kesto",
+    "description": "Kuvaus",
+    "practise": "Harjoitus"
+  },
+  "clubsScreen": {
+    "searchClubs": "Etsi seuroja..."
+  },
+  "subscriptionScreen": {
+    "products": "Tuotteet",
+    "tickets": "Liput",
+    "title": "Maksut ja tuotteet",
+    "noSubscription": "Ei tilausta",
+    "noSubscriptionMessage": "Osta videoita ja nauti katselusta"
+  },
+  "cast": {
+    "castErrorTitle": "Virhe yhdistettäessä Chromecastiin",
+    "castErrorDescription": "Tarkista laitteen yhteys ja yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "casting": "Lähettää Chromecastille...",
+    "stopCasting": "Lopeta lähetys"
+  },
+  "themeScreen": {
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "changeTheme": "Vaihda teemaa",
+    "theme": "Teema"
+  },
+  "deleteAccount": {
+    "deleteAccountTitle": "Poista tilisi",
+    "deleteAccountDescription": "Haluatko varmasti poistaa tilisi? Tämä toiminto on peruuttamaton. Tilin poistamisen jälkeen menetät pääsyn kaikkiin tietoihisi etkä voi palauttaa niitä. Jatkaaksesi tilin poistamista, syötä salasanasi alle:",
+    "invalidPassword": "Salasana on virheellinen.",
+    "accountDeletedSuccessfully": "Tili poistettu onnistuneesti"
+  }
+}

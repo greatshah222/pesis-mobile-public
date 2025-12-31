@@ -1,8 +1,11 @@
 {
   "extends": "@react-native/typescript-config",
+  "include": ["**/*.js", "**/*.jsx", "nativewind-env.d.ts"],
+  "exclude": ["**/node_modules", "**/Pods"],
   "compilerOptions": {
-    "types": ["jest"],
-  },
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/node_modules", "**/Pods"]
+    "baseUrl": ".",
+    "paths": {
+      "@src/*": ["src/*"]
+    }
+  }
 }

@@ -1,0 +1,154 @@
+{
+  "assetDetailScreen": {
+    "director": "Director",
+    "starring": "Starring",
+    "trailer": "Trailer",
+    "watch": "Watch"
+  },
+  "languageScreen": {
+    "changeLanguage": "Change language",
+    "title": "Language"
+  },
+  "login": {
+    "enterPassword": "Enter password",
+    "enterUsername": "Enter username",
+    "faq": "FAQ",
+    "invalidCredentails": "Incorrect username or password.",
+    "login": "Login",
+    "password": "Password",
+    "username": "Username",
+    "welcomeMessage": "Welcome to  {{organizationName}}",
+    "register": "Register",
+    "info": "Info"
+  },
+  "loginScreen": {
+    "enterEmail": "Please enter an email",
+    "enterMoreCharacter": "Please Enter more than 6 character",
+    "enterPassword": "Please enter a password",
+    "enterValidEmail": "Please Enter a valid email",
+    "requiredField": "This Field is required",
+    "newUser": "New user?"
+  },
+  "signupScreen": {
+    "userCreated": "User created successfully"
+  },
+
+  "signup": {
+    "createAccount": "Create an account",
+    "firstName": "First Name",
+    "enterFirstName": "Enter your first name",
+    "lastName": "Last Name",
+    "enterLastName": "Enter your last name",
+    "email": "Email",
+    "confirmPassword": "Confirm Password",
+    "enterConfirmPassword": "Re-enter your password",
+    "requiredField": "This field is required",
+    "passwordMismatch": "Passwords do not match",
+    "iAccept": "I accept the terms and conditions",
+    "mustAcceptTerms": "You must accept the terms and conditions",
+    "alreadyHaveAccount": "Already have an account?"
+  },
+  "navigation": {
+    "home": "Home",
+    "settings": "Settings",
+    "clubs": "Clubs",
+    "info": "Info"
+  },
+  "settingsScreen": {
+    "contactus": "Contact Us",
+    "content": "Content",
+    "faq": "FAQ",
+    "help": "Help",
+    "preferences": "Preferences",
+    "signout": "Sign Out",
+    "subtitle": "Welcome to your profile page",
+    "termsAndCondition": "Terms & Conditions",
+    "title": "Settings",
+    "support": "Support",
+    "deleteAccount": "Delete account"
+  },
+  "shared": {
+    "goBack": "Go Back",
+    "play": "Play",
+    "viewAll": "View all",
+    "videoNotPlayable": "Video is not playable",
+    "cancel": "Cancel",
+    "back": "Back",
+    "clickHere": "Click here",
+    "needHelp": "Need Help?",
+    "playbackErrorTitle": "The stream is currently unavailable.",
+    "playbackErrorMessage": "Please try checking the stream/video again in a few minutes.",
+    "confirm": "Confirm"
+  },
+  "onboardingScreen": {
+    "getStarted": "Get Started",
+    "screen1": {
+      "text": "The Home of Finnish Floorball",
+      "subtitle": "Watch matches you won’t find anywhere else, live or on-demand."
+    },
+    "screen2": {
+      "text": "Juniors, Local Leagues, and National Teams",
+      "subtitle": "Floorball at every level - you're sure to find your favourite."
+    },
+    "screen3": {
+      "text": "Watch and Support Your Club",
+      "subtitle": "Paid streams help fund your club directly. Every view counts!"
+    }
+  },
+  "eventScreen": {
+    "upcomingEvent": {
+      "days": "Days",
+      "seconds": "Seconds",
+      "minutes": "Minutes",
+      "hours": "Hours"
+    }
+  },
+  "events": {
+    "live": "Live Matches",
+    "upcoming": "Upcoming Matches",
+    "past": "Played Matches",
+    "noGameAvailable": "No game available"
+  },
+  "event": {
+    "playVideo": "Play video",
+    "noAccess": "You don't have access to the game.",
+    "noLocationAccess": "The current game cannot be accessed from your location.",
+    "buyTicket": "Buy ticket",
+    "noRecording": "This game does not have a recording.",
+    "watchMatch": "Watch match",
+    "watchLiveMatch": "Watch live match",
+    "liveStreamAvailable": "Live stream available",
+    "duration": "Duration",
+    "description": "Description",
+    "practise": "Practise"
+  },
+  "clubsScreen": {
+    "searchClubs": "Search clubs..."
+  },
+  "subscriptionScreen": {
+    "products": "Products",
+    "tickets": "Tickets",
+    "title": "Payments and products",
+    "noSubscription": "No subscription",
+    "noSubscriptionMessage": "Please Purchase Videos and enjoy watching them"
+  },
+  "cast": {
+    "castErrorTitle": "Error connecting to Chromecast",
+    "castErrorDescription": " Please check your device connection and try again.",
+    "retry": "Retry",
+    "casting": "Casting to Chromecast...",
+    "stopCasting": "Stop casting"
+  },
+  "themeScreen": {
+    "light": "Light",
+    "dark": "Dark",
+    "changeTheme": "Change theme",
+    "theme": "Theme"
+  },
+  "deleteAccount": {
+    "deleteAccountTitle": "Delete your account",
+    "deleteAccountDescription": "Are you sure you want to delete your account? This action is irreversible. By deleting your account, you will lose access to all your data and cannot recover it.To continue with the account deletion process, please enter your password below:",
+    "invalidPassword": "Invalid password",
+    "accountDeletedSuccessfully": "Account deleted successfully"
+  }
+}
