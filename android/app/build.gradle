@@ -89,9 +89,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.pesismobilepublic"
+    namespace "mobile.tv.pesis"
     defaultConfig {
-        applicationId "com.pesismobilepublic"
+        applicationId "mobile.tv.pesis"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -24,8 +24,8 @@ function App() {
 
   const theme = createTheme({
     lightColors: {
-      primary: '#181641', // THIS IS BRAND IN WEBSITE, BUTTON AND OTHER COLOR
-      background: '#001380', // THIS IS BRAND ALT IN WEBSITE
+      primary: '#25235d', // THIS IS BRAND IN WEBSITE, BUTTON AND OTHER COLOR taken from their website
+      background: '#181641', // THIS IS BRAND ALT IN WEBSITE
 
       grey: '#bdc6cf', // THIS SHOULD BE SUBTLE COLOR TO FOREGROUND , SO IF FOREGROUND IS WHITE IT SHOULD BE WHITTISH -GREY
       error: '#ff190c',

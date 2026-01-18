@@ -12,7 +12,7 @@ export const Banners = () => {
   const { theme } = useTheme();
   const { data, isLoading } = useGetBanners({
     organizationId: AppConfig.organization.organizationId,
-    groupItemId: 182604136,
+    groupItemId: 293961191,
     secret: AppConfig.organization.key,
   });
 

@@ -4,9 +4,9 @@ export const IMAGES = {
   ORGANIZATION_LOGO: require('./defaultImage/logo.png'),
   CUSTOM_ARROW_ICON: require('./defaultImage/ArrowIcon.png'),
 
-  DEFAULT_ASSET_IMAGE: require('./defaultImage/default_white.png'),
+  DEFAULT_ASSET_IMAGE: require('./defaultImage/default_white1.png'),
   SPLASH_SCREEN: require('./animations/splash.json'),
-  CLUB_BANNER: `${AppConfig.BASE_URL_CDN_SUITE_CACHE}/${AppConfig.organization.SUITE_CACHE_BASE_FOLDER}/banners/default.jpg`,
+  CLUB_BANNER: `${AppConfig.BASE_URL_CDN_SUITE_CACHE}/${AppConfig.organization.SUITE_CACHE_BASE_FOLDER}/banners/default.jpeg`,
 };
 
 export const ONBOARDING_ANIMATION = {

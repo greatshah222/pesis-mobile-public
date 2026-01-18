@@ -168,7 +168,7 @@ export const Login = ({ form, errors, onChange, onSubmit, error, loading }) => {
 const createStyles = theme =>
   StyleSheet.create({
     logo: {
-      height: 100,
+      height: 40,
       alignSelf: 'center',
       marginTop: 50,
       resizeMode: 'contain',

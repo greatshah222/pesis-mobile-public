@@ -250,7 +250,7 @@ export const SignUp = ({ form, errors, onChange, onSubmit, loading }) => {
 const createStyles = theme =>
   StyleSheet.create({
     logo: {
-      height: 80,
+      height: 40,
       alignSelf: 'center',
       resizeMode: 'contain',
     },

@@ -18,24 +18,24 @@ export const AppConfig = {
       ? 'https://suiterc.icareus.com'
       : 'https://d15n7gkgywbuz.cloudfront.net',
 
-  BASE_URL_NEXT_JS_WEBSITE: 'https://salibandy.tv',
+  BASE_URL_NEXT_JS_WEBSITE: 'https://pesis.tv',
 
   BASE_URL_IMAGE: 'https://suite.icareus.com/image/image_gallery?img_id=',
   organization: {
-    SUITE_CACHE_BASE_FOLDER: 'salibandytv',
+    SUITE_CACHE_BASE_FOLDER: 'pesistv',
 
     // flliga beta
     organizationId:
-      process.env.NEXT_PUBLIC_ENV === 'development' ? 4692809 : 181282321,
+      process.env.NEXT_PUBLIC_ENV === 'development' ? 4692809 : 241923714,
     key:
       process.env.NEXT_PUBLIC_ENV === 'development'
         ? 'SgtKzUCp29'
-        : 'XqjVf6W8yu',
+        : '3kecn78KJp',
     companyId: 10154,
     groupId:
-      process.env.NEXT_PUBLIC_ENV === 'development' ? 4692810 : 181282322,
+      process.env.NEXT_PUBLIC_ENV === 'development' ? 4692810 : 241923715,
 
-    name: 'SalibandyTV',
+    name: 'PesisTV',
     language: 'fi_FI',
     test_email: 'pmp@testi.fi',
     test_password: 'testi',
@@ -71,9 +71,9 @@ export const AppConfig = {
   TORNEOPAL_API_KEY: 'fvyazczpvqasxztjvhs4w9qr8tke7n3p',
 
   SETTINGS: {
-    TOS: 'https://salibandy.tv/fi/document?query=K%C3%A4ytt%C3%B6ehdot',
-    CONTACT: 'https://salibandy.fi/fi/info/lahetykset/salibandytv-tuki/',
-    FAQ: 'https://salibandy.fi/fi/info/lahetykset/tietopaketti-kaikki-olennainen-salibandytvsta/',
+    TOS: 'https://pesis.tv/tos',
+    CONTACT: 'https://pesis.tv/contact',
+    FAQ: 'https://pesis.tv/faq',
   },
   DEVICE_DEFAULT_THEME: 'light',
 };
