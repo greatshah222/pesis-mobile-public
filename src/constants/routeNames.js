@@ -10,6 +10,7 @@ export const RECORDINGS = 'Recordings';
 export const CHANNELS = 'Channels';
 export const CHANNELS_STACK = 'ChannelsStack';
 export const SETTINGS = 'Settings';
+export const SEARCH = 'Search';
 export const SETTINGS_STACK = 'SettingsStack';
 export const LOGIN = 'Login';
 export const SIGN_UP = 'SignUp';

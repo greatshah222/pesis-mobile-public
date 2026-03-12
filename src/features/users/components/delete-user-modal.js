@@ -171,7 +171,8 @@ const createStyles = ({ theme }) =>
     containerBottomSheet: {
       backgroundColor: theme.colors.background,
       margin: theme.spacing.md,
-      borderRadius: theme.spacing.md,
+      borderTopLeftRadius: theme.spacing.xl + theme.spacing.sm,
+      borderTopRightRadius: theme.spacing.xl + theme.spacing.sm,
     },
     textContainerBottomSheet: {
       padding: theme.spacing.lg,

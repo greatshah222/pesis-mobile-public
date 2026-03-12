@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
-import { AppConfig } from '@src/config';
 import { LOGIN } from '@src/constants/routeNames';
 import { SignUp } from '@src/features/auth/components/signup';
 import { useRegisterUser } from '@src/features/auth/components/api/use-register-user';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
 export const SignupScreen = () => {
   const navigation = useNavigation();
@@ -34,10 +34,15 @@ export const SignupScreen = () => {
 
     setErrors(prev => {
       const newErrors = { ...prev };
+      const textValue = typeof value === 'string' ? value.trim() : value;
 
-      if (!value && name !== 'ACCEPTED') {
+      if (!textValue && name !== 'ACCEPTED') {
         newErrors[name] = t('signup.requiredField');
-      } else if (name === 'EMAIL' && value.length > 0 && !value.includes('@')) {
+      } else if (
+        name === 'EMAIL' &&
+        textValue.length > 0 &&
+        !textValue.includes('@')
+      ) {
         newErrors[name] = t('loginScreen.enterValidEmail');
       } else if (name === 'CONFIRM_PASSWORD' && value !== form.PASSWORD) {
         newErrors[name] = t('signup.passwordMismatch');
@@ -61,7 +66,11 @@ export const SignupScreen = () => {
     const newErrors = {};
 
     requiredFields.forEach(field => {
-      if (!form[field]) {
+      const fieldValue = form[field];
+      if (
+        typeof fieldValue !== 'string' ||
+        fieldValue.trim().length === 0
+      ) {
         newErrors[field] = t('signup.requiredField');
       }
     });
@@ -85,7 +94,7 @@ export const SignupScreen = () => {
 
     mutate(
       {
-        organizationId: AppConfig.organization.organizationId,
+        organizationId: ORGANIZATION_CONFIG.organizationId,
         emailAddress: form.EMAIL,
         userPassword: form.PASSWORD,
         firstName: form.FIRSTNAME,

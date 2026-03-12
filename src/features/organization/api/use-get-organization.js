@@ -2,10 +2,12 @@ import axios from 'axios';
 
 import { AppConfig } from '@src/config';
 import { useQuery } from '@tanstack/react-query';
+import { ALL_QUERY_KEY } from '@src/constants/action';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
 export const useGetOrganization = () => {
   const query = useQuery({
-    queryKey: ['get-organization'],
+    queryKey: [ALL_QUERY_KEY.GET_ORGANIZATION],
 
     queryFn: async () => {
       let url = `${AppConfig.BASE_URL}/organization`;
@@ -15,8 +17,8 @@ export const useGetOrganization = () => {
         version: '04',
 
         includeSubOrganizations: true,
-        token: AppConfig.organization.key,
-        organizationId: AppConfig.organization.organizationId,
+        token: ORGANIZATION_CONFIG.key,
+        organizationId: ORGANIZATION_CONFIG.organizationId,
       };
 
       const response = await axios.get(url, { params });
@@ -32,6 +34,7 @@ export const useGetOrganization = () => {
           subOrganizations: res?.organization?.subOrganizations?.map(el => ({
             ...el,
             name: (el?.displayName || el?.name).toUpperCase(),
+            logoUrl: el?.logoUrl || el?.externalLogoUrl || '',
           })),
         },
       };

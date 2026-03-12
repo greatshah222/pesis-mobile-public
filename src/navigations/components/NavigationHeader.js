@@ -1,47 +1,74 @@
+import { useNavigation } from '@react-navigation/native';
 import { Icon, useTheme } from '@rneui/themed';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { AppConfig } from '@src/config';
-import { NAVIGATION_HEADER_HEIGHT } from '@src/constants/action';
-import { useNavigation } from '@react-navigation/native';
 import { IMAGES } from '@src/assets/images';
+import { SEARCH } from '@src/constants/routeNames';
+import { NAVIGATION_HEADER_HEIGHT } from '@src/constants/action';
 
-export const NavigationHeader = ({}) => {
+export const NavigationHeader = ({
+  showBackButton = false,
+  showSearchButton = true,
+  roundedActions = false,
+}) => {
   const { theme } = useTheme();
   const navigation = useNavigation();
 
   const { top, left, right } = useSafeAreaInsets();
 
-  const styles = createStyles({ theme, top, left, right });
+  const styles = createStyles({ theme, top, left, right, roundedActions });
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={() => {}} className="opacity-0">
-        <Icon
-          name="menu"
-          type="material"
-          size={25}
-          color={theme.colors.foreground}
-        />
-      </TouchableOpacity>
+      {showBackButton ? (
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={styles.actionButton}
+        >
+          <Icon
+            name="arrow-back"
+            type="material"
+            size={25}
+            color={theme.colors.foreground}
+          />
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.actionSpacer} />
+      )}
       <Image
-        source={IMAGES.ORGANIZATION_LOGO}
+        source={{ uri: IMAGES.ORGANIZATION_LOGO }}
         style={styles.logo}
         resizeMode="contain"
       />
-      <View style={{ width: 25 }} />
+      {showSearchButton ? (
+        <TouchableOpacity
+          onPress={() => navigation.navigate(SEARCH)}
+          style={styles.actionButton}
+          accessibilityLabel="Search"
+          accessibilityRole="button"
+        >
+          <Icon
+            name="search"
+            type="feather"
+            size={25}
+            color={theme.colors.foreground}
+          />
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.actionSpacer} />
+      )}
     </View>
   );
 };
 
-const createStyles = ({ theme, top, left, right }) =>
+const createStyles = ({ theme, top, left, right, roundedActions }) =>
   StyleSheet.create({
     container: {
       height: NAVIGATION_HEADER_HEIGHT + top,
       paddingTop: top,
-      paddingLeft: left + theme.spacing.md, // add left safe area
-      paddingRight: right + theme.spacing.md, // add right safe area
+      paddingLeft: left + theme.spacing.lg,
+      paddingRight: right + theme.spacing.lg,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -58,5 +85,19 @@ const createStyles = ({ theme, top, left, right }) =>
       width: 150,
       alignSelf: 'center',
       resizeMode: 'contain',
+    },
+    actionButton: {
+      width: roundedActions ? 44 : 28,
+      height: roundedActions ? 44 : 28,
+      borderRadius: roundedActions ? 22 : 0,
+      backgroundColor: roundedActions
+        ? 'rgba(255, 255, 255, 0.12)'
+        : 'transparent',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    actionSpacer: {
+      width: roundedActions ? 44 : 28,
+      height: roundedActions ? 44 : 28,
     },
   });

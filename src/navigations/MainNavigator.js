@@ -15,6 +15,7 @@ import {
   LIVE_EVENT,
   MAIN,
   ONBOARDING,
+  SEARCH,
   SUBSCRIPTION,
   THEME,
   VIDEO,
@@ -32,6 +33,7 @@ import { LiveEventScreen } from '@src/screens/live-event-screen';
 import { EventCategoriesScreen } from '@src/screens/event-categories-screen';
 import { OnboardingScreen } from '@src/screens/onboarding-screen';
 import { VodEventScreen } from '@src/screens/vod-event-screen';
+import { SearchScreen } from '@src/screens/search-screen';
 import { ThemeScreen } from '@src/screens/Settings/theme-screen';
 import { globalTextStyles } from '@src/utils/global-text-styles';
 
@@ -80,9 +82,30 @@ export default function MainNavigator() {
           name={CLUB}
           component={ClubScreen}
           options={{
-            headerShown: false,
-            headerBackTitleVisible: false,
-            headerMode: 'float',
+            headerShown: true,
+            headerSearchBarOptions: false,
+            headerBackTitleStyle: {
+              color: theme.colors.white,
+              ...globalTextStyles,
+            },
+
+            headerTitleStyle: {
+              ...globalTextStyles,
+            },
+
+            headerBackTitle: t('shared.back'), // ✅ Set a custom back button title
+            headerBackTitleVisible: true, // iOS only (default is true)
+
+            // ✅ Set header background color
+            headerStyle: {
+              // borderBottomWidth: 1,
+
+              borderBottomColor: theme.colors.grey,
+              backgroundColor: theme.colors.background, // Replace with your desired color
+            },
+
+            // ✅ Optional: set header title text color
+            headerTintColor: theme.colors.foreground,
           }}
         />
 
@@ -238,6 +261,14 @@ export default function MainNavigator() {
 
             // ✅ Optional: set header title text color
             headerTintColor: theme.colors.foreground,
+          }}
+        />
+
+        <Stack.Screen
+          name={SEARCH}
+          component={SearchScreen}
+          options={{
+            headerShown: false,
           }}
         />
 

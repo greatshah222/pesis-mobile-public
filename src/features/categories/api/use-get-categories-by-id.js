@@ -3,6 +3,7 @@ import axios from "axios";
 import {useQuery} from "@tanstack/react-query";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 import {useCurrentLanguage} from "@src/hooks/use-current-language";
 
 export const useGetCategoriesById = ({
@@ -15,7 +16,7 @@ export const useGetCategoriesById = ({
 
   const query = useQuery({
     queryKey: [
-      "get-categories-by-id",
+      ALL_QUERY_KEY.GET_CATEGORIES_BY_ID,
       {
         organizationId: organizationId * 1,
         groupItemId: groupItemId * 1,

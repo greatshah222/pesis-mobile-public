@@ -11,6 +11,7 @@ import { useGetEventAccess } from '@src/features/events/api/use-get-event-access
 import { SkeletonSingleEvent } from '@src/components/skeleton/skeleton-single-event';
 import { useGetOrganization } from '@src/features/organization/api/use-get-organization';
 import { NoEvent } from '@src/features/events/components/no-event';
+import { ALL_QUERY_KEY } from '@src/constants/action';
 
 export const EventDetailScreen = () => {
   const { params } = useRoute();
@@ -39,35 +40,36 @@ export const EventDetailScreen = () => {
 
   const game = data?.game;
 
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
 
-    queryClient.invalidateQueries({
-      queryKey: [
-        'get-game',
-        { organizationId: organizationId * 1, eventId: eventId * 1 },
-      ],
-      exact: true,
-    });
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: [
+            ALL_QUERY_KEY.GET_GAME,
+            { organizationId: organizationId * 1, eventId: eventId * 1 },
+          ],
+          exact: true,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [
+            ALL_QUERY_KEY.GET_EVENT_ACCESS,
+            {
+              organizationId: organizationId * 1,
+              eventId: eventId * 1,
 
-    queryClient.invalidateQueries({
-      queryKey: [
-        'get-event-access',
-        {
-          organizationId: organizationId * 1,
-          eventId: eventId * 1,
-
-          userId: user?.user_id * 1,
-          email: user?.user_email,
-          userToken: user?.user_token,
-        },
-      ],
-      exact: true,
-    });
-
-    setTimeout(() => {
+              userId: user?.user_id * 1,
+              email: user?.user_email,
+              userToken: user?.user_token,
+            },
+          ],
+          exact: true,
+        }),
+      ]);
+    } finally {
       setRefreshing(false);
-    }, 2000);
+    }
   }, [
     queryClient,
     organizationId,

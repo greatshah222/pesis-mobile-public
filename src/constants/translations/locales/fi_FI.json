@@ -1,10 +1,4 @@
 {
-  "assetDetailScreen": {
-    "director": "Ohjaaja",
-    "starring": "Pääosissa",
-    "trailer": "Traileri",
-    "watch": "Katso"
-  },
   "languageScreen": {
     "changeLanguage": "Vaihda kieltä",
     "title": "Kieli"
@@ -13,13 +7,9 @@
     "enterPassword": "Syötä salasana",
     "enterUsername": "Syötä käyttäjätunnus",
     "login": "Kirjaudu sisään",
-    "faq": "UKK",
     "invalidCredentails": "Käyttäjätunnus tai salasana on virheellinen.",
     "password": "Salasana",
-    "username": "Käyttäjätunnus",
-    "welcomeMessage": "Tervetuloa palveluun {{organizationName}}",
-    "register": "Rekisteröidy",
-    "info": "Info"
+    "username": "Käyttäjätunnus"
   },
   "loginScreen": {
     "enterEmail": "Syötä sähköpostiosoite",
@@ -32,6 +22,10 @@
 
   "signupScreen": {
     "userCreated": "Käyttäjä luotu onnistuneesti"
+  },
+  "homeScreen": {
+    "loginAgain": "Kirjaudu uudelleen",
+    "sessionExpired": "Istuntosi on vanhentunut"
   },
 
   "signup": {
@@ -51,14 +45,11 @@
   },
   "navigation": {
     "home": "Etusivu",
-    "settings": "Asetukset",
     "clubs": "Seurat",
     "info": "Info"
   },
   "settingsScreen": {
-    "contactus": "Ota yhteyttä",
     "content": "Sisältö",
-    "faq": "UKK",
     "help": "Apua",
     "preferences": "Asetukset",
     "signout": "Kirjaudu ulos",
@@ -70,13 +61,12 @@
   },
   "shared": {
     "goBack": "Palaa takaisin",
-    "play": "Toista",
     "viewAll": "Näytä kaikki",
-    "videoNotPlayable": "Videota ei voi toistaa",
     "cancel": "Peruuta",
     "back": "Takaisin",
     "clickHere": "Klikkaa tästä",
     "needHelp": "Tarvitsetko apua?",
+    "loading": "Ladataan...",
     "playbackErrorTitle": "Lähetys ei ole tällä hetkellä käynnissä.",
     "playbackErrorMessage": "Yritä tarkistaa suoratoisto/video uudelleen muutaman minuutin kuluttua.",
     "confirm": "Vahvista"
@@ -111,8 +101,6 @@
     "noGameAvailable": "Ei saatavilla olevia otteluita"
   },
   "event": {
-    "playVideo": "Toista video",
-    "noAccess": "Sinulla ei ole pääsyä tähän otteluun.",
     "noLocationAccess": "Tätä ottelua ei voi katsoa nykyisestä sijainnistasi.",
     "buyTicket": "Osta lippu",
     "noRecording": "Tästä ottelusta ei ole tallennetta.",
@@ -125,6 +113,34 @@
   },
   "clubsScreen": {
     "searchClubs": "Etsi seuroja..."
+  },
+  "searchScreen": {
+    "searchPlaceholder": "Etsi live-, tulevia ja menneitä otteluita...",
+    "typeAtLeast3Chars": "Kirjoita vähintään 3 merkkiä hakeaksesi otteluita",
+    "noResultsFound": "Otteluita ei löytynyt. Kokeile muuttaa hakua tai suodattimia.",
+    "typeHere": "Etsi otteluita",
+    "sortDescending": "Uusimmat",
+    "sortDescendingCompact": "Uusin",
+    "sortDescendingDescription": "Viimeisimmät lähetykset ensin",
+    "sortAscending": "Vanhimmat",
+    "sortAscendingCompact": "Vanhin",
+    "sortAscendingDescription": "Varhaisimmat lähetykset ensin",
+    "orderLabel": "Järjestys",
+    "gameTypeLabel": "Tyyppi",
+    "gameTypeAll": "Kaikki",
+    "gameTypeAllCompact": "Kaikki",
+    "gameTypeAllDescription": "Näytä kaikki sopivat ottelut",
+    "gameTypeLive": "Live",
+    "gameTypeLiveCompact": "Live",
+    "gameTypeLiveDescription": "Käynnissä nyt",
+    "gameTypeUpcoming": "Tulevat",
+    "gameTypeUpcomingCompact": "Tulevat",
+    "gameTypeUpcomingDescription": "Tulevat lähetykset",
+    "gameTypePast": "Menneet",
+    "gameTypePastCompact": "Menneet",
+    "gameTypePastDescription": "Päättyneet ottelut",
+    "chooseOrder": "Valitse järjestys",
+    "chooseGameType": "Valitse tyyppi"
   },
   "subscriptionScreen": {
     "products": "Tuotteet",

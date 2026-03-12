@@ -5,8 +5,8 @@ import { material } from 'react-native-typography';
 import { useTheme, Tab, TabView } from '@rneui/themed';
 import { View, StyleSheet, FlatList } from 'react-native';
 
-import { AppConfig } from '@src/config';
 import { globalTextStyles } from '@src/utils/global-text-styles';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 import { SkeletonClubs } from '@src/components/skeleton/skeleton-clubs';
 import { useGetUserTicket } from '@src/features/subscriptions/api/use-get-user-ticket';
 import { useGetUserProfile } from '@src/features/subscriptions/api/use-get-user-profile';
@@ -24,13 +24,13 @@ export default function SubscriptionScreen() {
 
   const { data: userDetails, isLoading: isUserProfileLoading } =
     useGetUserProfile({
-      organizationId: AppConfig.organization.organizationId,
+      organizationId: ORGANIZATION_CONFIG.organizationId,
       token: user?.user_token,
     });
 
   const { data: userTicket, isLoading: isUserTicketLoading } = useGetUserTicket(
     {
-      organizationId: AppConfig.organization.organizationId,
+      organizationId: ORGANIZATION_CONFIG.organizationId,
       token: user?.user_token,
     },
   );

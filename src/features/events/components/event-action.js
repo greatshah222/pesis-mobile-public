@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Button, Card, Skeleton, useTheme } from '@rneui/themed';
 import { material, systemWeights } from 'react-native-typography';
 
-import { AppConfig } from '@src/config';
 import { openLink } from '@src/utils/linkUtils';
 import { findEventType } from '@src/utils/findEventType';
 import { useNavigation } from '@react-navigation/native';
+import { EXTERNAL_LINKS } from '@src/organization-config';
 import { globalTextStyles } from '@src/utils/global-text-styles';
 import { EVENT_VIDEO, LIVE_EVENT } from '@src/constants/routeNames';
 import { DEFAULT_LANGUAGE, EVENT_TYPE } from '@src/constants/action';
@@ -43,8 +43,22 @@ export const EventAction = ({ game, eventAccessData }) => {
   const { ticketAccessgranted, locationGranted, isPaidEvent } =
     eventAccessData ?? {};
 
+  const hasResolvedAccessData =
+    typeof ticketAccessgranted === 'boolean' &&
+    typeof locationGranted === 'boolean' &&
+    typeof isPaidEvent === 'boolean';
+
   if (isLoading) {
     return <TicketButtonSkeleton />;
+  }
+
+  // Fail closed: do not expose watch actions unless access flags are explicit.
+  if (!hasResolvedAccessData) {
+    return (
+      <Card containerStyle={styles.card}>
+        <Text style={styles.text}>{t('event.noLocationAccess')}</Text>
+      </Card>
+    );
   }
 
   const metadata = {
@@ -80,7 +94,7 @@ export const EventAction = ({ game, eventAccessData }) => {
         radius="sm"
         onPress={() => {
           openLink(
-            `${AppConfig.BASE_URL_NEXT_JS_WEBSITE}/event/${game?.organizationId}/${game?.eventId}`,
+            `${EXTERNAL_LINKS.website}/event/${game?.organizationId}/${game?.eventId}`,
           );
         }}
       />
@@ -99,17 +113,15 @@ export const EventAction = ({ game, eventAccessData }) => {
     }
 
     const handleWatchPress = () => {
-      if (currentEventType === EVENT_TYPE.past) {
-        navigation.navigate(EVENT_VIDEO, {
-          organizationId: game?.organizationId,
-          assetId: firstRecording?.assetId,
-          createdBy: null, // WHO CREATED THIS VIDEO
-          secret,
-          initialMetadata: metadata,
-          eventId: game?.eventId,
-          groupsInfo: null,
-        });
-      }
+      navigation.navigate(EVENT_VIDEO, {
+        organizationId: game?.organizationId,
+        assetId: firstRecording?.assetId,
+        createdBy: null, // WHO CREATED THIS VIDEO
+        secret,
+        initialMetadata: metadata,
+        eventId: game?.eventId,
+        groupsInfo: null,
+      });
     };
 
     return (
@@ -128,7 +140,6 @@ export const EventAction = ({ game, eventAccessData }) => {
   }
 
   if (currentEventType === EVENT_TYPE.live) {
-    console.log('game', game);
     const handleWatchPress = () => {
       navigation.navigate(LIVE_EVENT, {
         organizationId: game?.organizationId,

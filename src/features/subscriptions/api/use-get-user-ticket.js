@@ -2,13 +2,14 @@ import axios from "axios";
 import {useQuery} from "@tanstack/react-query";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 import {useCurrentLanguage} from "@src/hooks/use-current-language";
 
 export const useGetUserTicket = ({organizationId, token}) => {
   const {languageId} = useCurrentLanguage();
 
   const query = useQuery({
-    queryKey: ["get-user-ticket"],
+    queryKey: [ALL_QUERY_KEY.GET_USER_TICKET],
 
     queryFn: async () => {
       let url = `${AppConfig.BASE_URL}/user`;

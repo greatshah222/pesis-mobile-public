@@ -4,23 +4,25 @@ import { useTheme } from '@rneui/themed';
 
 import SwiperNative from 'react-native-swiper';
 
-import { AppConfig } from '@src/config';
 import { BannerItem } from '@src/features/banners/components/banner-item';
 import { useGetBanners } from '@src/features/banners/api/use-get-banners';
 
-export const Banners = () => {
+export const Banners = ({
+  organizationId,
+  groupItemId,
+  secret,
+  resizeMode,
+}) => {
   const { theme } = useTheme();
   const { data, isLoading } = useGetBanners({
-    organizationId: AppConfig.organization.organizationId,
-    groupItemId: 293961191,
-    secret: AppConfig.organization.key,
+    organizationId,
+    groupItemId,
+    secret,
   });
 
   if (isLoading) return null;
 
   const items = data?.assets;
-
-  console.log('items', items);
 
   let curSlickSettings = {
     dotStyle: {
@@ -48,6 +50,7 @@ export const Banners = () => {
                 el?.bannerImageSmall
               }
               pageUrl={el?.pageUrl}
+              resizeMode={resizeMode}
             />
           ))}
         </SwiperNative>

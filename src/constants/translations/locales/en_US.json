@@ -1,10 +1,4 @@
 {
-  "assetDetailScreen": {
-    "director": "Director",
-    "starring": "Starring",
-    "trailer": "Trailer",
-    "watch": "Watch"
-  },
   "languageScreen": {
     "changeLanguage": "Change language",
     "title": "Language"
@@ -12,14 +6,10 @@
   "login": {
     "enterPassword": "Enter password",
     "enterUsername": "Enter username",
-    "faq": "FAQ",
     "invalidCredentails": "Incorrect username or password.",
     "login": "Login",
     "password": "Password",
-    "username": "Username",
-    "welcomeMessage": "Welcome to  {{organizationName}}",
-    "register": "Register",
-    "info": "Info"
+    "username": "Username"
   },
   "loginScreen": {
     "enterEmail": "Please enter an email",
@@ -50,14 +40,16 @@
   },
   "navigation": {
     "home": "Home",
-    "settings": "Settings",
     "clubs": "Clubs",
     "info": "Info"
   },
+
+  "homeScreen": {
+    "loginAgain": "Please login again",
+    "sessionExpired": "Your session has expired"
+  },
   "settingsScreen": {
-    "contactus": "Contact Us",
     "content": "Content",
-    "faq": "FAQ",
     "help": "Help",
     "preferences": "Preferences",
     "signout": "Sign Out",
@@ -69,13 +61,12 @@
   },
   "shared": {
     "goBack": "Go Back",
-    "play": "Play",
     "viewAll": "View all",
-    "videoNotPlayable": "Video is not playable",
     "cancel": "Cancel",
     "back": "Back",
     "clickHere": "Click here",
     "needHelp": "Need Help?",
+    "loading": "Loading...",
     "playbackErrorTitle": "The stream is currently unavailable.",
     "playbackErrorMessage": "Please try checking the stream/video again in a few minutes.",
     "confirm": "Confirm"
@@ -110,8 +101,6 @@
     "noGameAvailable": "No game available"
   },
   "event": {
-    "playVideo": "Play video",
-    "noAccess": "You don't have access to the game.",
     "noLocationAccess": "The current game cannot be accessed from your location.",
     "buyTicket": "Buy ticket",
     "noRecording": "This game does not have a recording.",
@@ -124,6 +113,34 @@
   },
   "clubsScreen": {
     "searchClubs": "Search clubs..."
+  },
+  "searchScreen": {
+    "searchPlaceholder": "Search live, upcoming, and past games",
+    "typeAtLeast3Chars": "Type at least 3 characters to search games",
+    "noResultsFound": "No games found. Try changing the search or filters.",
+    "typeHere": "Search games",
+    "sortDescending": "Newest first",
+    "sortDescendingCompact": "Newest",
+    "sortDescendingDescription": "Latest broadcasts first",
+    "sortAscending": "Oldest first",
+    "sortAscendingCompact": "Oldest",
+    "sortAscendingDescription": "Earliest broadcasts first",
+    "orderLabel": "Order",
+    "gameTypeLabel": "Type",
+    "gameTypeAll": "All games",
+    "gameTypeAllCompact": "All",
+    "gameTypeAllDescription": "Show every matching game",
+    "gameTypeLive": "Live",
+    "gameTypeLiveCompact": "Live",
+    "gameTypeLiveDescription": "Happening right now",
+    "gameTypeUpcoming": "Upcoming",
+    "gameTypeUpcomingCompact": "Upcoming",
+    "gameTypeUpcomingDescription": "Scheduled to start later",
+    "gameTypePast": "Past",
+    "gameTypePastCompact": "Past",
+    "gameTypePastDescription": "Finished broadcasts",
+    "chooseOrder": "Choose order",
+    "chooseGameType": "Choose type"
   },
   "subscriptionScreen": {
     "products": "Products",

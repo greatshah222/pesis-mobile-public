@@ -15,50 +15,16 @@ import persistStore from 'redux-persist/es/persistStore';
 
 import { store } from '@src/store/redux/store';
 import { queryClient } from '@src/utils/queryClient';
+import { defaultTheme } from '@src/organization-config.js';
 import { SplashScreen } from '@src/screens/splash-screen.js';
+import { lockToPortraitOrientation } from '@src/utils/screen-orientation';
 
 let persistors = persistStore(store);
 
 function App() {
   const [loading, setLoading] = useState(true);
 
-  const theme = createTheme({
-    lightColors: {
-      primary: '#25235d', // THIS IS BRAND IN WEBSITE, BUTTON AND OTHER COLOR taken from their website
-      background: '#181641', // THIS IS BRAND ALT IN WEBSITE
-
-      grey: '#bdc6cf', // THIS SHOULD BE SUBTLE COLOR TO FOREGROUND , SO IF FOREGROUND IS WHITE IT SHOULD BE WHITTISH -GREY
-      error: '#ff190c',
-
-      foreground: '#ffffff', // OPPOSITE OF WHITE
-      white: '#ffffff', // // ORIGINAL WHITE NO CHANGE
-      black: '#000000', // ORIGINAL BLACK NO CHANGE
-
-      brandHover: '#dcf000',
-    },
-    darkColors: {
-      primary: '#181641',
-
-      background: '#080808',
-
-      grey: '#bdc6cf',
-      error: '#bf2c24',
-
-      foreground: '#ffffff', // OPPOSITE OF BLACK
-      white: '#ffffff', // // ORIGINAL WHITE NO CHANGE
-      black: '#000000', // ORIGINAL BLACK NO CHANGE
-
-      brandHover: '#dcf000',
-    },
-    mode: 'light',
-    spacing: {
-      xs: 2,
-      sm: 4,
-      md: 8,
-      lg: 16,
-      xl: 32,
-    },
-  });
+  const theme = createTheme(defaultTheme);
 
   const toastConfig = {
     error: props => (
@@ -87,6 +53,11 @@ function App() {
       setLoading(false);
     }, 3000);
   }, []);
+
+  useEffect(() => {
+    lockToPortraitOrientation();
+  }, []);
+
   return (
     <GestureHandlerRootView>
       <ThemeProvider theme={theme}>

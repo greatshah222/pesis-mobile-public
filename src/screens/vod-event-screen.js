@@ -1,5 +1,3 @@
-import Orientation from "react-native-orientation-locker";
-
 import {useTheme} from "@rneui/themed";
 import React, {useCallback} from "react";
 import {StyleSheet, View} from "react-native";
@@ -11,6 +9,10 @@ import {CastingWrapper} from "@src/features/players/components/common/casting-wr
 import {PlayerLoading} from "@src/features/players/components/common/player-loading";
 import {useGetAssetPlaybackUrl} from "@src/features/players/api/use-get-asset-playback-url";
 import {VodEventPlayerAll} from "@src/features/players/components/event-player/vod/vod-event-player-all";
+import {
+  lockToPlayerOrientation,
+  lockToPortraitOrientation,
+} from "@src/utils/screen-orientation";
 
 export const VodEventScreen = () => {
   const {params} = useRoute();
@@ -30,11 +32,10 @@ export const VodEventScreen = () => {
 
   useFocusEffect(
     useCallback(() => {
-      Orientation.lockToLandscape();
+      lockToPlayerOrientation();
 
       return () => {
-        Orientation.unlockAllOrientations(); // Not just lockToPortrait
-        Orientation.lockToPortrait();
+        lockToPortraitOrientation();
       };
     }, []),
   );

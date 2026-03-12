@@ -5,24 +5,22 @@ import { useTheme, useThemeMode } from '@rneui/themed';
 import DeviceInfo from 'react-native-device-info';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavigationContainer } from '@react-navigation/native';
+import { NavigationBar } from '@zoontek/react-native-navigation-bar';
 
 import {
-  clearAuthState,
-  logout,
   selectIsLoggedIn,
 } from '@src/store/redux/features/auth/authSlice';
 import { navigationRef } from '@src/navigations/RootNavigator';
 import AuthNavigator from '@src/navigations/AuthNavigator';
 import MainNavigator from '@src/navigations/MainNavigator';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 import {
-  clearDeviceId,
   getCurrentDeviceTheme,
   getDeviceId,
   registerDevice,
   setDeviceType,
 } from '@src/store/redux/features/device/deviceSlice';
-
-import { AppConfig } from '@src/config';
+import { syncOrientationForRoute } from '@src/utils/screen-orientation';
 
 export default function AppNavContainer() {
   const deviceId = useSelector(getDeviceId);
@@ -36,6 +34,7 @@ export default function AppNavContainer() {
   const dispatch = useDispatch();
 
   const [isAuthenticated, setIsAuthenticated] = React.useState(isLoggedIn);
+  const activeRouteNameRef = React.useRef();
 
   const styles = createStyles({ theme });
 
@@ -74,11 +73,33 @@ export default function AppNavContainer() {
   useEffect(() => {
     if (currentTheme && mode !== currentTheme) {
       setTimeout(() => {
-        setMode(currentTheme || AppConfig.DEVICE_DEFAULT_THEME);
+        setMode(currentTheme || ORGANIZATION_CONFIG.DEVICE_DEFAULT_THEME);
       }, 100);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTheme, mode]);
+
+  const handleNavigationReady = React.useCallback(() => {
+    const routeName = navigationRef.current?.getCurrentRoute()?.name;
+
+    if (!routeName) {
+      return;
+    }
+
+    activeRouteNameRef.current = routeName;
+    syncOrientationForRoute(routeName);
+  }, []);
+
+  const handleNavigationStateChange = React.useCallback(() => {
+    const routeName = navigationRef.current?.getCurrentRoute()?.name;
+
+    if (!routeName || routeName === activeRouteNameRef.current) {
+      return;
+    }
+
+    activeRouteNameRef.current = routeName;
+    syncOrientationForRoute(routeName);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -86,7 +107,15 @@ export default function AppNavContainer() {
       <StatusBar
         barStyle={mode === 'dark' ? 'light-content' : 'light-content'}
       />
-      <NavigationContainer ref={navigationRef}>
+      <NavigationBar
+        hidden={false}
+        barStyle={mode === 'dark' ? 'light-content' : 'dark-content'}
+      />
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={handleNavigationReady}
+        onStateChange={handleNavigationStateChange}
+      >
         {isAuthenticated ? <MainNavigator /> : <AuthNavigator />}
       </NavigationContainer>
     </View>

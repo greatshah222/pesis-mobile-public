@@ -32,12 +32,17 @@ export const LoginScreen = () => {
 
     setErrors(prev => {
       const newErrors = { ...prev };
+      const textValue = typeof value === 'string' ? value.trim() : value;
 
-      if (!value) {
+      if (!textValue) {
         newErrors[name] = t('loginScreen.requiredField');
-      } else if (name === 'EMAIL' && value.length < 1) {
+      } else if (
+        name === 'EMAIL' &&
+        textValue.length > 0 &&
+        !textValue.includes('@')
+      ) {
         newErrors[name] = t('loginScreen.enterValidEmail');
-      } else if (name === 'PASSWORD' && value.length < 1) {
+      } else if (name === 'PASSWORD' && textValue.length < 6) {
         newErrors[name] = t('loginScreen.enterMoreCharacter');
       } else {
         delete newErrors[name]; // ✅ remove error when valid
@@ -48,10 +53,13 @@ export const LoginScreen = () => {
   };
 
   const onSubmit = async () => {
-    if (!form.EMAIL || !form.PASSWORD) {
+    const emailValue = form.EMAIL?.trim?.() || '';
+    const passwordValue = form.PASSWORD?.trim?.() || '';
+
+    if (!emailValue || !passwordValue) {
       setErrors({
-        EMAIL: !form.EMAIL ? t('loginScreen.enterEmail') : null,
-        PASSWORD: !form.PASSWORD ? t('loginScreen.enterPassword') : null,
+        EMAIL: !emailValue ? t('loginScreen.enterEmail') : '',
+        PASSWORD: !passwordValue ? t('loginScreen.enterPassword') : '',
       });
 
       return;
@@ -63,7 +71,7 @@ export const LoginScreen = () => {
     ) {
       try {
         const response = await dispatch(
-          loginUser({ EMAIL: form.EMAIL, PASSWORD: form.PASSWORD }),
+          loginUser({ EMAIL: emailValue, PASSWORD: passwordValue }),
         ).unwrap();
 
         if (response?.code === 200) {

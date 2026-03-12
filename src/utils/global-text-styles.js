@@ -1,6 +1,9 @@
-export const globalTextStyles = { fontFamily: 'Urbanist' }; // Replace with the actual font family name
-// export const globalTextStyles = { fontFamily: 'HeadingPro-Regular' }; // Replace with the actual font family name
-export const globalTextStylesBold = { fontFamily: 'HeadingPro-Bold' }; // Replace with the actual font family name
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
-// BOLD avialbale
-// HeadingPro-Bold
+export const globalTextStyles = {
+  fontFamily: ORGANIZATION_CONFIG.fonts.primary,
+};
+
+export const globalTextStylesBold = {
+  fontFamily: ORGANIZATION_CONFIG.fonts.secondary,
+};

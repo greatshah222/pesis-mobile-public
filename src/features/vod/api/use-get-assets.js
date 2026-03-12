@@ -4,6 +4,7 @@ import {useSelector} from "react-redux";
 import {useQuery} from "@tanstack/react-query";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 import {createAssetIdToken} from "@src/utils/utils";
 import {useCurrentLanguage} from "@src/hooks/use-current-language";
 
@@ -19,7 +20,7 @@ export const useGetAssets = ({
 
   const query = useQuery({
     queryKey: [
-      "get-assets",
+      ALL_QUERY_KEY.GET_ASSETS,
       {
         organizationId: organizationId * 1,
         secret,

@@ -13,9 +13,9 @@ import { Avatar, useTheme } from '@rneui/themed';
 import { useDispatch, useSelector } from 'react-redux';
 import { material, systemWeights } from 'react-native-typography';
 
-import { AppConfig } from '@src/config';
 import { openLink } from '@src/utils/linkUtils';
 import { Section } from '@src/features/settings/section';
+import { SETTINGS_PAGE } from '@src/organization-config';
 import { navigate } from '@src/navigations/RootNavigator';
 import { ITEM_HEIGHT } from '@src/components/list-item/constant';
 import { globalTextStyles } from '@src/utils/global-text-styles';
@@ -102,7 +102,7 @@ export const SettingsScreen = () => {
           label: t('settingsScreen.termsAndCondition'),
           type: 'link',
           iconType: 'ionicon',
-          url: AppConfig.SETTINGS.TOS,
+          url: SETTINGS_PAGE.helpLinks.termsOfService,
         },
         {
           id: 'contact',
@@ -110,7 +110,7 @@ export const SettingsScreen = () => {
           label: t('settingsScreen.support'),
           type: 'link',
           iconType: 'feather',
-          url: AppConfig.SETTINGS.CONTACT,
+          url: SETTINGS_PAGE.helpLinks.contact,
         },
         {
           id: 'faq',
@@ -118,7 +118,7 @@ export const SettingsScreen = () => {
           label: t('navigation.info'),
           type: 'link',
           iconType: 'materialCommunity',
-          url: AppConfig.SETTINGS.FAQ,
+          url: SETTINGS_PAGE.helpLinks.faq,
         },
       ],
     },

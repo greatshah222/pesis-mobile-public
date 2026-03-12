@@ -47,7 +47,7 @@ export const Event = ({ game, type }) => {
             source={
               homeImageError
                 ? IMAGES.DEFAULT_ASSET_IMAGE
-                : { uri: game.homeTeamLogoUrl || game.homeClubImage }
+                : { uri: game?.homeTeamLogoUrl || game?.homeClubImage }
             }
             onError={() => setHomeImageError(true)}
             resizeMode="contain"
@@ -61,7 +61,7 @@ export const Event = ({ game, type }) => {
             ]}
             numberOfLines={1}
           >
-            {game.homeTeamName || game.homeClubName}
+            {game?.homeTeamName || game?.homeClubName}
           </Text>
         </View>
 
@@ -98,13 +98,13 @@ export const Event = ({ game, type }) => {
             source={
               awayImageError
                 ? IMAGES.DEFAULT_ASSET_IMAGE
-                : { uri: game.awayTeamLogoUrl || game.awayClubImage }
+                : { uri: game?.awayTeamLogoUrl || game?.awayClubImage }
             }
             onError={() => setAwayImageError(true)}
             resizeMode="contain"
           />
           <Text style={styles.subtitle} numberOfLines={1}>
-            {game.awayTeamName || game.awayClubName}
+            {game?.awayTeamName || game?.awayClubName}
           </Text>
         </View>
 

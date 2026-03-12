@@ -4,6 +4,7 @@ import {useQuery} from "@tanstack/react-query";
 import {useSelector} from "react-redux";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 import {createAssetIdToken} from "@src/utils/utils";
 import {useCurrentLanguage} from "@src/hooks/use-current-language";
 
@@ -15,7 +16,7 @@ export const useGetAssetPlaybackUrl = ({assetId, organizationId, secret}) => {
 
   const query = useQuery({
     queryKey: [
-      "get-asset-playback-url",
+      ALL_QUERY_KEY.GET_ASSET_PLAYBACK_URL,
       {
         assetId: assetId * 1,
         organizationId: organizationId * 1,

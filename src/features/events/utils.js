@@ -11,6 +11,18 @@ export const checkEventUserAccess = res => {
   }
 
   if (res?.data?.status === 'error') {
+    if (
+      res?.data?.errorCode === 'err-201' ||
+      res?.data?.errorCode === 'err-202'
+    ) {
+      // EXPIRED OR INVALID USER TOKEN
+      return {
+        ticketAccessgranted: false,
+        locationGranted: true,
+        isPaidEvent: true,
+      };
+    }
+
     // public final int EVENT_ACCESS_NO_ACCESS_CONTROL = -1;
     // public final int EVENT_ACCESS_USERNAME_PASSWORD = 1;
     // public final int EVENT_ACCESS_LOCATION = 2;

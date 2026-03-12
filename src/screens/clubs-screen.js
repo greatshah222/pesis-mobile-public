@@ -13,6 +13,7 @@ import { Avatar, ListItem, useTheme } from '@rneui/themed';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigation } from '@react-navigation/native';
 
+import { ALL_QUERY_KEY } from '@src/constants/action';
 import { CLUB } from '@src/constants/routeNames';
 
 import { createListStyles } from '@src/components/list-item/styles';
@@ -65,14 +66,18 @@ export const ClubsScreen = () => {
     });
   }, [navigation, handleDebouncedSearch, t]);
 
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
 
-    queryClient.invalidateQueries({ queryKey: ['get-clubs'] });
-
-    setTimeout(() => {
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: [ALL_QUERY_KEY.GET_ORGANIZATION],
+        }),
+      ]);
+    } finally {
       setRefreshing(false);
-    }, 1000);
+    }
   }, [queryClient]);
 
   if (isLoading || isRefetching) {
@@ -141,19 +146,3 @@ const createStyles = ({ theme }) =>
       backgroundColor: theme.colors.background,
     },
   });
-
-{
-  /* <SearchBar
-        placeholder="Search for any club..."
-        onChangeText={updateSearch}
-        value={search}
-        clearIcon={<Icon name="close" />}
-        lightTheme
-        platform="ios"
-        searchIcon={<Icon name="search" />}
-        placeholderTextColor={theme.colors.foreground}
-        inputStyle={{
-          color: theme.colors.foreground,
-        }}
-      /> */
-}

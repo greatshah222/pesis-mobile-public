@@ -12,6 +12,10 @@ export const ASSET_IMAGE_TYPE = {
   ASSET_COVER: 'AssetCover',
   ASSET_THUMBNAIL: 'AssetThumbnail',
 };
+export const ASSET_ASPECT_RATIO = {
+  ASSET_COVER: 2 / 3,
+  ASSET_THUMBNAIL: 16 / 9,
+};
 
 export const MOVIE_TYPE = {
   MOVIE: 'movie',
@@ -69,3 +73,42 @@ export const getEventTitle = typeId => {
 };
 
 export const DEFAULT_LANGUAGE = 'en_US';
+
+export const ALL_QUERY_KEY = {
+  GET_GROUPITEM_ASSETS: 'get-groupitem-assets',
+  GET_BANNERS: 'get-banners',
+  GET_CATEGORIES_BY_TYPE: 'get-categories-by-type',
+  GET_CATEGORIES_BY_COMMA_SEPERATED_IDS:
+    'get-categories-by-comma-seperated-ids',
+  GET_GROUPED_GROUPITEM_ASSETS: 'get-grouped-groupitem-assets',
+  GET_LATEST_ASSETS: 'get-latest-assets',
+  GET_GROUPITEM: 'get-groupitem',
+  GET_ORGANIZATION: 'get-organization',
+  GET_ASSET_PLAYBACK_URL: 'get-asset-playback-url',
+  GET_LIVE_EVENT_PLAYBACK_URL: 'get-live-event-playback-url',
+  GET_PORTAL: 'get-portal',
+  GET_USER_PROFILE: 'get-user-profile',
+  GET_USER_TICKET: 'get-user-ticket',
+  GET_ASSET: 'get-asset',
+  GET_ASSETS: 'get-assets',
+
+  GET_GAMES: 'get-games',
+  GET_LEAGUES: 'get-leagues',
+  GET_LEAGUE: 'get-league',
+  GET_GAME: 'get-game',
+  GET_CLUBS: 'get-clubs',
+  GET_EVENT_ACCESS: 'get-event-access',
+  GET_CATEGORIES_BY_ID: 'get-categories-by-id',
+};
+
+export const HOME_SECTION_KEY = {
+  BANNER: 'banner',
+  ASSETS: 'assets',
+  LATEST_ASSETS: 'latest-assets',
+  ALL_SERIES: 'allSeries',
+  GROUPITEM_ASSETS: 'groupItemAssets',
+
+  LIVE: 'LIVE',
+  UPCOMING: 'UPCOMING',
+  PAST: 'PAST',
+};

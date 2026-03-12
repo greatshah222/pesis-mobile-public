@@ -3,11 +3,12 @@ import axios from 'axios';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 import { AppConfig } from '@src/config';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
 const initialState = {
   deviceId: null,
   deviceType: null,
-  deviceTheme: AppConfig.DEVICE_DEFAULT_THEME,
+  deviceTheme: ORGANIZATION_CONFIG.DEVICE_DEFAULT_THEME,
 };
 
 export const registerDevice = createAsyncThunk(
@@ -15,7 +16,7 @@ export const registerDevice = createAsyncThunk(
   async userAgent => {
     let url = `${AppConfig.DEVICE_ID_URL}/devices`;
     let params = {
-      organizationId: AppConfig.organization.organizationId,
+      organizationId: ORGANIZATION_CONFIG.organizationId,
     };
     let headers = {
       'Content-Type': 'application/json',
@@ -44,7 +45,7 @@ const deviceSlice = createSlice({
     },
 
     setDeviceTheme: (state, { payload }) => {
-      state.deviceTheme = payload || AppConfig.DEVICE_DEFAULT_THEME;
+      state.deviceTheme = payload || ORGANIZATION_CONFIG.DEVICE_DEFAULT_THEME;
     },
   },
 

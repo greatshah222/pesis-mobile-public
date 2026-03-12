@@ -15,11 +15,10 @@ import com.reactnative.googlecast.api.RNGCCastContext
 
 class MainActivity : ReactActivity() {
 
-
-       // MANUAL PACKAGE STARTS
+    // MANUAL PACKAGE STARTS
    override fun onCreate(savedInstanceState: Bundle?) {
      // MANUAL PACKAGE STARTS GOOGLE CAST STARTS
-    super.onCreate(savedInstanceState)
+    super.onCreate(null) // BISHAL MANUAL CHANGES THIS IS IMPORTANT HERE SO APPS DOES NOT CRASH
     // lazy load Google Cast context (if supported on this device)
     RNGCCastContext.getSharedInstance(this)
      // MANUAL PACKAGE STARTS GOOGLE CAST ENDS

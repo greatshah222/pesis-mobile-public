@@ -1,5 +1,3 @@
-import Orientation from 'react-native-orientation-locker';
-
 import { Platform } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useAutoCast } from '@src/hooks/use-auto-cast';
@@ -27,16 +25,19 @@ export const CastingWrapper = ({ videoUrl, metadata, isLive, children }) => {
   });
 
   useEffect(() => {
-    if (Platform.OS === 'ios') {
-      setTimeout(() => {
-        setReady(true);
-
-        Orientation.lockToLandscapeLeft();
-      }, 1000); // Give orientation a chance to apply
+    if (Platform.OS !== 'ios') {
+      setReady(true);
+      return;
     }
-  }, []);
 
-  console.log('ready', ready);
+    const timeoutId = setTimeout(() => {
+      setReady(true);
+    }, 250);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
   if (!ready && Platform.OS === 'ios') return null;
 

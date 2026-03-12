@@ -12,11 +12,11 @@ import {
   View,
 } from 'react-native';
 
-import { getEventTitle } from '@src/constants/action';
 import { Event } from '@src/features/events/components/event';
 import { NoEvent } from '@src/features/events/components/no-event';
 import { useIsMobileDevice } from '@src/hooks/use-is-mobile-device';
 import { useGetGames } from '@src/features/events/api/use-get-games';
+import { ALL_QUERY_KEY, getEventTitle } from '@src/constants/action';
 import { SkeletonEvents } from '@src/components/skeleton/skeleton-events';
 
 export const EventCategoriesScreen = () => {
@@ -27,7 +27,7 @@ export const EventCategoriesScreen = () => {
 
   const navigation = useNavigation();
 
-  const { type, organizationId } = params;
+  const { type, organizationId, organizationIds } = params;
 
   const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
@@ -44,6 +44,7 @@ export const EventCategoriesScreen = () => {
   } = useGetGames({
     organizationId,
     type,
+    organizationIds,
   });
 
   const handleEndReached = () => {
@@ -61,15 +62,16 @@ export const EventCategoriesScreen = () => {
       title: titleWithTotal,
     });
   }, [navigation, type, t, gamesData?.total]);
-
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
 
-    queryClient.invalidateQueries({ queryKey: ['get-games'] });
-
-    setTimeout(() => {
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: [ALL_QUERY_KEY.GET_GAMES] }),
+      ]);
+    } finally {
       setRefreshing(false);
-    }, 1000);
+    }
   }, [queryClient]);
 
   if (status === 'pending' || isRefetching) {

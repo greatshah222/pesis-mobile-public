@@ -5,26 +5,11 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { AppConfig } from '@src/config';
 
 import {
+  ALL_QUERY_KEY,
   EVENT_TYPE,
   TOTAL_NUMBER_OF_EVENTS_TO_FETCH,
 } from '@src/constants/action';
-
-function roundToLatestMinute() {
-  const currentTime = Date.now();
-  const currentDateTime = new Date(currentTime);
-  const currentHour = currentDateTime.getHours();
-  const currentMinute = currentDateTime.getMinutes();
-
-  currentDateTime.setSeconds(0);
-  currentDateTime.setMilliseconds(0);
-
-  if (currentMinute === 59) {
-    currentDateTime.setHours(currentHour + 1);
-    currentDateTime.setMinutes(0);
-  }
-
-  return currentDateTime.getTime();
-}
+import { roundToLatestMinute } from '@src/features/events/utils/round-to-latest-minute';
 
 const getAllInfinitiesGames = async ({
   organizationId,
@@ -39,6 +24,7 @@ const getAllInfinitiesGames = async ({
   ageBracket,
   levelId,
   seriesId,
+  organizationIds,
 }) => {
   try {
     let url = `${AppConfig.BASE_URL}/games`;
@@ -50,7 +36,6 @@ const getAllInfinitiesGames = async ({
       skip: begin,
       organizationId,
       action: 'search',
-      includeThumbnail: true,
     };
     if (type === EVENT_TYPE.live) {
       params.ongoing = true;
@@ -87,6 +72,10 @@ const getAllInfinitiesGames = async ({
     if (eventIds) {
       params.eventIds = eventIds;
     }
+    if (organizationIds) {
+      params.organizationIds = organizationIds;
+      params.version = '03';
+    }
 
     const res = await axios.get(url, { params });
 
@@ -105,6 +94,7 @@ export const useGetGames = ({
   levelId,
   admin,
   seriesId,
+  organizationIds,
 }) => {
   const numberOfItems = TOTAL_NUMBER_OF_EVENTS_TO_FETCH;
 
@@ -122,6 +112,7 @@ export const useGetGames = ({
       ...(ageBracket && { ageBracket }),
       ...(levelId && { levelId }),
       ...(seriesId && { seriesId }),
+      ...(organizationIds && { organizationIds }),
     });
 
     return res;
@@ -153,7 +144,7 @@ export const useGetGames = ({
     isRefetching,
   } = useInfiniteQuery({
     queryKey: [
-      'get-games',
+      ALL_QUERY_KEY.GET_GAMES,
       {
         organizationId: organizationId * 1,
         type,
@@ -164,6 +155,7 @@ export const useGetGames = ({
         ...(ageBracket && { ageBracket }),
         ...(levelId && { levelId }),
         ...(seriesId && { seriesId }),
+        ...(organizationIds && { organizationIds }),
       },
     ],
 

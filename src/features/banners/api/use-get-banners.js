@@ -2,6 +2,7 @@ import {useQuery} from "@tanstack/react-query";
 import {useSelector} from "react-redux";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 
 import axios from "axios";
 import {createToken} from "@src/utils/utils";
@@ -13,7 +14,7 @@ export const useGetBanners = ({organizationId, groupItemId, secret}) => {
 
   const query = useQuery({
     queryKey: [
-      "get-banners",
+      ALL_QUERY_KEY.GET_BANNERS,
       {
         organizationId: organizationId * 1,
         groupItemId: groupItemId * 1,

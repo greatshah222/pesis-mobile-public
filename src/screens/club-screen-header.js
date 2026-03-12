@@ -32,8 +32,8 @@
 //   const onRefresh = useCallback(() => {
 //     setRefreshing(true);
 
-//     queryClient.invalidateQueries({queryKey: ["get-games"]});
-//     queryClient.invalidateQueries({queryKey: ["get-banners"]});
+//     queryClient.invalidateQueries({queryKey: [ALL_QUERY_KEY.GET_GAMES]});
+//     queryClient.invalidateQueries({queryKey: [ALL_QUERY_KEY.GET_BANNERS]});
 
 //     setTimeout(() => {
 //       setRefreshing(false);
@@ -97,6 +97,20 @@
 
 import React, { useCallback, useState } from 'react';
 
+import LinearGradient from 'react-native-linear-gradient';
+
+import { Icon, useTheme } from '@rneui/themed';
+import { useNavigation, useRoute } from '@react-navigation/native';
+
+import Animated, {
+  Extrapolation,
+  interpolate,
+  interpolateColor,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated';
+
 import {
   View,
   TouchableOpacity,
@@ -108,27 +122,17 @@ import {
   RefreshControl,
 } from 'react-native';
 
-import LinearGradient from 'react-native-linear-gradient';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  interpolateColor,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useSharedValue,
-} from 'react-native-reanimated';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { Icon, useTheme } from '@rneui/themed';
 import { AppConfig } from '@src/config';
-import { EVENT_TYPE } from '@src/constants/action';
+import { ALL_QUERY_KEY, EVENT_TYPE, HOME_SECTION_KEY } from '@src/constants/action';
 import { useQueryClient } from '@tanstack/react-query';
 import { Events } from '@src/features/events/components/events';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
 const ImageHeight = 280;
 const { width: sWidth } = Dimensions.get('screen');
 
 const EVENTS_SECTIONS = [
-  { key: 'banner', type: 'banner' },
+  { key: HOME_SECTION_KEY.BANNER, type: HOME_SECTION_KEY.BANNER },
   { key: 'live', type: EVENT_TYPE.live },
   { key: 'upcoming', type: EVENT_TYPE.upcoming },
   { key: 'past', type: EVENT_TYPE.past },
@@ -147,15 +151,19 @@ export const ClubScreen = () => {
   const [refreshing, setRefreshing] = useState(false);
   const queryClient = useQueryClient();
 
-  const onRefresh = useCallback(() => {
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
 
-    queryClient.invalidateQueries({ queryKey: ['get-games'] });
-    queryClient.invalidateQueries({ queryKey: ['get-banners'] });
-
-    setTimeout(() => {
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: [ALL_QUERY_KEY.GET_GAMES] }),
+        queryClient.invalidateQueries({
+          queryKey: [ALL_QUERY_KEY.GET_BANNERS],
+        }),
+      ]);
+    } finally {
       setRefreshing(false);
-    }, 2000);
+    }
   }, [queryClient]);
   const { params } = useRoute();
 
@@ -193,7 +201,7 @@ export const ClubScreen = () => {
     return { transform: [{ scale }] };
   });
 
-  const bannerImage = `${AppConfig.BASE_URL_CDN_SUITE_CACHE}/${AppConfig.organization.SUITE_CACHE_BASE_FOLDER}/banners/${params?.club?.organizationId}.jpg`;
+  const bannerImage = `${AppConfig.BASE_URL_CDN_SUITE_CACHE}/${ORGANIZATION_CONFIG.cacheBaseFolder}/banners/${params?.club?.organizationId}.jpg`;
 
   const renderItem = ({ item }) => {
     if (

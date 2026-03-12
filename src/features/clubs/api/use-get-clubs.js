@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { AppConfig } from '@src/config';
+import { ALL_QUERY_KEY } from '@src/constants/action';
 
 import axios from 'axios';
 
 export const useGetClubs = ({ organizationId, secret }) => {
   const query = useQuery({
-    queryKey: ['get-clubs'],
+    queryKey: [ALL_QUERY_KEY.GET_CLUBS],
 
     queryFn: async () => {
       let url = `${AppConfig.BASE_URL}/organization`;

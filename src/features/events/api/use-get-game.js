@@ -1,13 +1,14 @@
 import {useQuery} from "@tanstack/react-query";
 
 import {AppConfig} from "@src/config";
+import {ALL_QUERY_KEY} from "@src/constants/action";
 
 import axios from "axios";
 
 export const useGetGame = ({organizationId, eventId}) => {
   const query = useQuery({
     queryKey: [
-      "get-game",
+      ALL_QUERY_KEY.GET_GAME,
       {
         organizationId: organizationId * 1,
         eventId: eventId * 1,

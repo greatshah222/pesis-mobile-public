@@ -1,5 +1,3 @@
-import Orientation from 'react-native-orientation-locker';
-
 import { useTheme } from '@rneui/themed';
 import { StyleSheet, View } from 'react-native';
 import React, { useCallback } from 'react';
@@ -11,6 +9,10 @@ import { CastingWrapper } from '@src/features/players/components/common/casting-
 import { PlayerLoading } from '@src/features/players/components/common/player-loading';
 import { useGetLiveEventPlaybackUrl } from '@src/features/players/api/use-get-live-event-playback-url';
 import { LiveEventPlayerAll } from '@src/features/players/components/event-player/live/live-event-player-all';
+import {
+  lockToPlayerOrientation,
+  lockToPortraitOrientation,
+} from '@src/utils/screen-orientation';
 
 export const LiveEventScreen = () => {
   const { params } = useRoute();
@@ -26,11 +28,10 @@ export const LiveEventScreen = () => {
 
   useFocusEffect(
     useCallback(() => {
-      Orientation.lockToLandscape();
+      lockToPlayerOrientation();
 
       return () => {
-        Orientation.unlockAllOrientations(); // Not just lockToPortrait
-        Orientation.lockToPortrait();
+        lockToPortraitOrientation();
       };
     }, []),
   );

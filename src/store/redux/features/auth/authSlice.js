@@ -5,6 +5,7 @@ import { queryClient } from '@src/utils/queryClient';
 import { AppConfig } from '@src/config';
 
 import { ACTIONS } from '@src/constants/action/index.js';
+import { ORGANIZATION_CONFIG } from '@src/organization-config';
 
 const initialState = {
   user: {},
@@ -20,7 +21,7 @@ export const loginUser = createAsyncThunk('auth/loginUser', async body => {
 
   const response = await axios.get(url, {
     params: {
-      organizationId: AppConfig.organization.organizationId,
+      organizationId: ORGANIZATION_CONFIG.organizationId,
       eMail: body.EMAIL,
       password: body.PASSWORD,
       getSecret: true,

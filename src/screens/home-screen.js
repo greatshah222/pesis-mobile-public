@@ -1,62 +1,81 @@
 import { useTheme } from '@rneui/themed';
-import React, { useCallback, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import {
-  FlatList,
-  Platform,
+  Alert,
   RefreshControl,
+  SectionList,
   StyleSheet,
   View,
 } from 'react-native';
 
-import { AppConfig } from '@src/config';
 import { Events } from '@src/features/events/components/events';
-import { Mode1 } from '@src/features/vod/components/modes/mode1';
+import { CategoryTitle } from '@src/components/category-title';
+import { logout } from '@src/store/redux/features/auth/authSlice';
 import { Banners } from '@src/features/banners/components/Banners';
 import { NavigationHeader } from '@src/navigations/components/NavigationHeader';
+import { useGetUserProfile } from '@src/features/subscriptions/api/use-get-user-profile';
+
 import {
-  ASSET_IMAGE_TYPE,
+  ALL_QUERY_KEY,
   DEFAULT_LIMIT,
   EVENT_TYPE,
-  IMAGE_SIZE,
+  HOME_SECTION_KEY,
   NAVIGATION_HEADER_HEIGHT,
 } from '@src/constants/action';
-import { CategoryTitle } from '@src/components/category-title';
-
-const EVENTS_SECTIONS = [
-  { key: 'banner', type: 'banner' },
-  { key: 'live', type: EVENT_TYPE.live },
-  { key: 'upcoming', type: EVENT_TYPE.upcoming },
-  { key: 'past', type: EVENT_TYPE.past },
-
-  // {key: "assets", type: "assets"},
-];
+import {
+  HOME_SCREEN_EVENT_SECTIONS,
+  ORGANIZATION_CONFIG,
+} from '@src/organization-config';
 
 export const HomeScreen = () => {
   const { theme } = useTheme();
   const { top } = useSafeAreaInsets();
+
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const styles = createStyles({ theme, top });
 
   const queryClient = useQueryClient();
   const [refreshing, setRefreshing] = useState(false);
 
-  const onRefresh = useCallback(() => {
+  const { data: userData, isRefetching, isFetching } = useGetUserProfile();
+
+  const sections = HOME_SCREEN_EVENT_SECTIONS.map(section => ({
+    key: section.key,
+    data: [section],
+  }));
+
+  useEffect(() => {
+    if (userData?.status === 'error') {
+      dispatch(logout());
+      Alert.alert(t('homeScreen.sessionExpired'), t('homeScreen.loginAgain'));
+    }
+  }, [userData, isFetching, isRefetching, dispatch, t]);
+
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
 
-    queryClient.invalidateQueries({ queryKey: ['get-games'] });
-    queryClient.invalidateQueries({ queryKey: ['get-banners'] });
-
-    setTimeout(() => {
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: [ALL_QUERY_KEY.GET_GAMES] }),
+        queryClient.invalidateQueries({
+          queryKey: [ALL_QUERY_KEY.GET_BANNERS],
+        }),
+      ]);
+    } finally {
       setRefreshing(false);
-    }, 2000);
+    }
   }, [queryClient]);
 
-  const renderItem = ({ item }) => {
+  const renderItem = useCallback(({ item }) => {
     if (
       item.type === EVENT_TYPE.live ||
       item.type === EVENT_TYPE.upcoming ||
@@ -68,65 +87,51 @@ export const HomeScreen = () => {
             <CategoryTitle title={item?.header} showViewAll={false} />
           ) : null}
           <Events
-            key={item.key}
             organizationId={
-              item?.organizationId || AppConfig.organization.organizationId
+              item?.organizationId || ORGANIZATION_CONFIG.organizationId
             }
             type={item.type}
             limit={DEFAULT_LIMIT}
             levelId={item?.levelId}
             useSubHeader={!!item?.useSubHeader}
+            useVirtualizedList={false}
           />
         </View>
       );
     }
 
-    if (item.type === 'banner') {
-      return <Banners />;
-    }
-
-    if (item.type === 'assets') {
+    if (item.type === HOME_SECTION_KEY.BANNER) {
       return (
-        <View className="app-container">
-          <Mode1
-            organizationId={AppConfig.organization.organizationId}
-            secret={AppConfig.organization.key}
-            groupItemId={182611912}
-            size={IMAGE_SIZE.LARGE}
-            type={ASSET_IMAGE_TYPE.ASSET_THUMBNAIL}
-            showViewAll={false}
-          />
-        </View>
+        <Banners
+          organizationId={item?.organizationId}
+          secret={item?.secret}
+          groupItemId={item?.groupItemId}
+        />
       );
     }
 
     return null;
-  };
+  }, []);
 
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right']}>
-      <NavigationHeader onPress={() => console.log('Menu pressed')} />
-      <FlatList
-        data={EVENTS_SECTIONS}
-        keyExtractor={(item, index) => `${item.key}-${index}`}
+      <NavigationHeader onPress={() => {}} />
+      <SectionList
+        sections={sections}
+        keyExtractor={item => item.key}
         renderItem={renderItem}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor={
-              Platform.OS === 'ios' ? theme.colors.foreground : undefined
-            } // iOS
-            colors={
-              Platform.OS === 'android' ? [theme.colors.foreground] : undefined
-            } // Android
             progressViewOffset={NAVIGATION_HEADER_HEIGHT + top}
           />
         }
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
-        ItemSeparatorComponent={<View className="my-2" />}
+        stickySectionHeadersEnabled={false}
+        SectionSeparatorComponent={() => <View style={styles.itemSeparator} />}
       />
     </SafeAreaView>
   );
@@ -141,5 +146,9 @@ const createStyles = ({ theme, top }) =>
     contentContainer: {
       backgroundColor: theme.colors.background,
       paddingTop: NAVIGATION_HEADER_HEIGHT + top,
+      paddingBottom: theme.spacing.xl,
+    },
+    itemSeparator: {
+      height: theme.spacing.md,
     },
   });
