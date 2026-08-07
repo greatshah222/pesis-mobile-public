@@ -1,0 +1,23 @@
+diff --git a/node_modules/react-native-video-controls/VideoPlayer.js b/node_modules/react-native-video-controls/VideoPlayer.js
+index 7d36b4b..f7b05bb 100644
+--- a/node_modules/react-native-video-controls/VideoPlayer.js
++++ b/node_modules/react-native-video-controls/VideoPlayer.js
+@@ -246,6 +246,7 @@ export default class VideoPlayer extends Component {
+    * @param {object} data The video meta data
+    */
+   _onSeek(data = {}) {
++    this.props?.onSeek();
+     let state = this.state;
+     if (state.scrubbing) {
+       state.scrubbing = false;
+@@ -1217,8 +1218,8 @@ export default class VideoPlayer extends Component {
+             style={[styles.player.video, this.styles.videoStyle]}
+             source={this.props.source}
+           />
+-          {this.renderError()}
+-          {this.renderLoader()}
++          {/* {this.renderError()} */}
++          {/* {this.renderLoader()} */}
+           {this.renderTopControls()}
+           {this.renderBottomControls()}
+         </View>

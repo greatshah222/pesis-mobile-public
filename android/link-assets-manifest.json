@@ -2,12 +2,16 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "assets/fonts/Heading-Pro-Bold.otf",
+      "sha1": "d7d3c2039efc4c0a58a734252e539218daef6711"
+    },
+    {
       "path": "assets/fonts/LabilGrotesk-50Regular.woff2",
       "sha1": "35b51c382dcf031036c1ca21b84bdf88de66f0dc"
     },
     {
-      "path": "assets/fonts/Heading-Pro-Bold.otf",
-      "sha1": "d7d3c2039efc4c0a58a734252e539218daef6711"
+      "path": "assets/fonts/Urbanist.ttf",
+      "sha1": "2b29d1e7374ee4fade560f7dd11ebec24b87419a"
     }
   ]
 }

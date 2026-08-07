@@ -84,6 +84,7 @@ export const ALL_QUERY_KEY = {
   GET_LATEST_ASSETS: 'get-latest-assets',
   GET_GROUPITEM: 'get-groupitem',
   GET_ORGANIZATION: 'get-organization',
+  GET_ORGANIZATION_BY_ID: 'get-organization-by-id',
   GET_ASSET_PLAYBACK_URL: 'get-asset-playback-url',
   GET_LIVE_EVENT_PLAYBACK_URL: 'get-live-event-playback-url',
   GET_PORTAL: 'get-portal',
@@ -96,7 +97,6 @@ export const ALL_QUERY_KEY = {
   GET_LEAGUES: 'get-leagues',
   GET_LEAGUE: 'get-league',
   GET_GAME: 'get-game',
-  GET_CLUBS: 'get-clubs',
   GET_EVENT_ACCESS: 'get-event-access',
   GET_CATEGORIES_BY_ID: 'get-categories-by-id',
 };

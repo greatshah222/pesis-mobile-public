@@ -9,7 +9,7 @@ import { useGetGame } from '@src/features/events/api/use-get-game';
 import { SingleEvent } from '@src/features/events/components/single-event';
 import { useGetEventAccess } from '@src/features/events/api/use-get-event-access';
 import { SkeletonSingleEvent } from '@src/components/skeleton/skeleton-single-event';
-import { useGetOrganization } from '@src/features/organization/api/use-get-organization';
+import { useGetOrganizationById } from '@src/features/organization/api/use-get-organization-by-id';
 import { NoEvent } from '@src/features/events/components/no-event';
 import { ALL_QUERY_KEY } from '@src/constants/action';
 
@@ -29,16 +29,16 @@ export const EventDetailScreen = () => {
     eventId,
   });
 
-  const { data: dataOrganization, isLoading: isLoadingOrganization } =
-    useGetOrganization();
+  const game = data?.game;
+
+  const { data: currentOrganization, isLoading: isLoadingOrganization } =
+    useGetOrganizationById({ organizationId: game?.organizationId });
 
   const { isLoading: isEventAccessLoading, data: eventAccessData } =
     useGetEventAccess({
       organizationId,
       eventId,
     });
-
-  const game = data?.game;
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -86,11 +86,6 @@ export const EventDetailScreen = () => {
   if (!game) {
     return <NoEvent />;
   }
-
-  const currentOrganization =
-    dataOrganization?.organization?.subOrganizations?.find(
-      el => el?.organizationId * 1 === game?.organizationId * 1,
-    );
 
   game.currentOrganization = currentOrganization;
 

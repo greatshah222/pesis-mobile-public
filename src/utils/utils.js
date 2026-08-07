@@ -1,7 +1,13 @@
 import MD5 from "spark-md5";
+import CryptoJS from "crypto-js";
 
 const getCurrentTime = () => {
   return Math.floor(new Date().getTime() / 1000).toString(16);
+};
+
+// Returns SHA-256(secret) as lowercase hex.
+export const createSha256Token = secret => {
+  return CryptoJS.SHA256(secret).toString(CryptoJS.enc.Hex);
 };
 
 export const createToken = (organizationId, groupItemId, key, version) => {

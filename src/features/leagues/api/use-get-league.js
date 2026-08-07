@@ -26,11 +26,9 @@ export const useGetLeague = ({
       const params = {
         action: 'getLeagues',
         organizationId,
-        _: Date.now(),
       };
 
       const response = await axios.get(url, { params });
-
       return response?.data;
     },
 

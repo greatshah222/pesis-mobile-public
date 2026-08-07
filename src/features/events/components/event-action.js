@@ -2,7 +2,7 @@ import React from 'react';
 
 import { StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Skeleton, useTheme } from '@rneui/themed';
+import { Button, Card, useTheme } from '@rneui/themed';
 import { material, systemWeights } from 'react-native-typography';
 
 import { openLink } from '@src/utils/linkUtils';
@@ -12,22 +12,6 @@ import { EXTERNAL_LINKS } from '@src/organization-config';
 import { globalTextStyles } from '@src/utils/global-text-styles';
 import { EVENT_VIDEO, LIVE_EVENT } from '@src/constants/routeNames';
 import { DEFAULT_LANGUAGE, EVENT_TYPE } from '@src/constants/action';
-import { useGetOrganization } from '@src/features/organization/api/use-get-organization';
-
-const TicketButtonSkeleton = () => {
-  const { theme } = useTheme();
-
-  return (
-    <Skeleton
-      animation="wave"
-      width={'100%'} // adjust to match your button's width
-      height={45} // adjust to match your button's height
-      style={{
-        borderRadius: theme.spacing.sm,
-      }}
-    />
-  );
-};
 
 export const EventAction = ({ game, eventAccessData }) => {
   const currentEventType = findEventType(game);
@@ -38,8 +22,6 @@ export const EventAction = ({ game, eventAccessData }) => {
 
   const { t } = useTranslation();
 
-  const { data, isLoading } = useGetOrganization();
-
   const { ticketAccessgranted, locationGranted, isPaidEvent } =
     eventAccessData ?? {};
 
@@ -47,10 +29,6 @@ export const EventAction = ({ game, eventAccessData }) => {
     typeof ticketAccessgranted === 'boolean' &&
     typeof locationGranted === 'boolean' &&
     typeof isPaidEvent === 'boolean';
-
-  if (isLoading) {
-    return <TicketButtonSkeleton />;
-  }
 
   // Fail closed: do not expose watch actions unless access flags are explicit.
   if (!hasResolvedAccessData) {
@@ -67,11 +45,7 @@ export const EventAction = ({ game, eventAccessData }) => {
     imageUri: game?.event?.thumbnailImage,
   };
 
-  const currentOrganization = data?.organization?.subOrganizations?.find(
-    el => el?.organizationId * 1 === game?.organizationId * 1,
-  );
-
-  const secret = currentOrganization?.secret;
+  const secret = game?.currentOrganization?.secret;
 
   if (!locationGranted) {
     return (

@@ -12,6 +12,7 @@
 		3ABFC37A2BBA4F9C83FBA11D /* LabilGrotesk-50Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 558A3713DB824FB685C8BA8F /* LabilGrotesk-50Regular.woff2 */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		996611E9C8F14385B398FCA7 /* Urbanist.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 72692B6A9D924DD59DA82B85 /* Urbanist.ttf */; };
 		D97207D645E54D9B8828372B /* Heading-Pro-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = CA9449C862D24A82AE290BA9 /* Heading-Pro-Bold.otf */; };
 		ED53D25ACB85ED7151E130B6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -25,6 +26,7 @@
 		558A3713DB824FB685C8BA8F /* LabilGrotesk-50Regular.woff2 */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "LabilGrotesk-50Regular.woff2"; path = "../assets/fonts/LabilGrotesk-50Regular.woff2"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-PesisTV.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PesisTV.release.xcconfig"; path = "Target Support Files/Pods-PesisTV/Pods-PesisTV.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-PesisTV.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PesisTV.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		72692B6A9D924DD59DA82B85 /* Urbanist.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Urbanist.ttf; path = ../assets/fonts/Urbanist.ttf; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = PesisTV/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = PesisTV/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		CA9449C862D24A82AE290BA9 /* Heading-Pro-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Heading-Pro-Bold.otf"; path = "../assets/fonts/Heading-Pro-Bold.otf"; sourceTree = "<group>"; };
@@ -48,6 +50,7 @@
 			children = (
 				CA9449C862D24A82AE290BA9 /* Heading-Pro-Bold.otf */,
 				558A3713DB824FB685C8BA8F /* LabilGrotesk-50Regular.woff2 */,
+				72692B6A9D924DD59DA82B85 /* Urbanist.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -177,6 +180,7 @@
 				ED53D25ACB85ED7151E130B6 /* PrivacyInfo.xcprivacy in Resources */,
 				D97207D645E54D9B8828372B /* Heading-Pro-Bold.otf in Resources */,
 				3ABFC37A2BBA4F9C83FBA11D /* LabilGrotesk-50Regular.woff2 in Resources */,
+				996611E9C8F14385B398FCA7 /* Urbanist.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -207,9 +211,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PesisTV/Pods-PesisTV-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PesisTV/Pods-PesisTV-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -246,9 +254,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PesisTV/Pods-PesisTV-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-PesisTV/Pods-PesisTV-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -286,7 +298,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -321,7 +333,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
